@@ -1,0 +1,17 @@
+name: TWRP GPD XD Plus xdplus twrp-7.1
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env:
+          DT_URL: https://github.com/Keyaku/android_device_gpd_xdplus_recovery.git
+          DT_BRANCH: main
+          CODENAME: xdplus
+          MANIFEST_BRANCH: twrp-7.1
+        run: |
+          bash build.sh
